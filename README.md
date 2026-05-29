@@ -74,11 +74,3 @@ Set `VITE_API_BASE=http://localhost:3000` in the frontend `.env`.
 | POST | `/api/refill` | Mark feed container as refilled |
 
 ---
-
-## ⚠️ Security
-
-**Do not commit these files to Git:**
-- `.env`
-- `serviceAccountKey.json`
-
-Add them to `.gitignore`. Only `.env.example` should be committed.
