@@ -1,0 +1,197 @@
+Global Style & Design System
+
+Primary color: Amber #BA7517
+Primary light fill: #FAEEDA
+Primary mid: #EF9F27
+Accent/danger: Red #E24B4A
+Success/safe: Teal #1D9E75
+Neutral grays: #F1EFE8 (page bg), #D3D1C7 (borders), #888780 (muted text), #2C2C2A (body text)
+Background: #F5F4F0, card surfaces: white #FFFFFF
+Font: Inter or system sans-serif. Body 14px, headings 18–24px, labels 12px
+Border radius: 12px for cards, 8px for buttons and inputs
+Borders: 0.5px solid #D3D1C7 on cards
+No gradients, no heavy shadows — flat and clean
+Active/selected states: amber underline or amber-filled background
+Buttons: amber background #BA7517, white text, 8px radius
+Icon style: outline icons (Tabler icons or similar)
+
+
+Screen 1 — Main Dashboard (Desktop, 1280×900px)
+Top Navigation Bar (full width, 60px tall, white background, bottom border 0.5px #D3D1C7)
+
+Left: Amber grain/farm icon + bold text "FeedRation Monitor" in #2C2C2A
+Center: Navigation tabs — "Dashboard" (active — amber underline + amber text), "History", "Alerts", "Settings" in gray
+Right: Bell icon with red dot badge (1 alert) + circular avatar with initials "FW" in amber background
+
+
+Dashboard Body (24px padding)
+Row 1 — Summary Metric Cards (4 equal cards, 12px gap)
+Card 1 — Remaining Feed
+
+Icon: bucket/grain outline, amber #EF9F27
+Label (gray, 12px): "Remaining Ration"
+Big number (28px, bold, amber #BA7517): "62%"
+Subtitle: "18.6 kg of 30 kg"
+Thin amber progress bar below (62% filled, remaining in #FAEEDA)
+
+Card 2 — Today's Consumption
+
+Icon: flame or trending-down, red #E24B4A
+Label: "Consumed Today"
+Big number (red): "4.2 kg"
+Subtitle: "Since 6:00 AM"
+
+Card 3 — Estimated Refill
+
+Icon: clock outline, gray
+Label: "Estimated Refill"
+Big number (#2C2C2A): "~14 hrs"
+Subtitle: "Based on current rate"
+
+Card 4 — System Status
+
+Icon: wifi/signal outline
+Label: "Device Status"
+Big number (teal #1D9E75, 18px): "Online"
+Subtitle: "Last sync: 2 min ago"
+Small teal pulsing dot next to "Online"
+
+
+Row 2 — Two columns (left 65%, right 35%, 16px gap)
+Left — Daily Usage Trend Chart (card)
+
+Card title: "Feed Usage — Today" with small line chart icon
+Subtitle muted gray: "Hourly consumption log"
+Line chart, 220px tall, full card width
+
+X-axis: 6AM to 6PM hourly labels
+Y-axis: 0–30 kg
+Line color: amber #EF9F27, smooth curve, filled area below in #FAEEDA
+Dotted red horizontal threshold line at 6 kg labeled "Low Ration Alert"
+Tooltip bubble on latest point: "4:00 PM — 18.6 kg remaining"
+
+
+Legend chips below: amber circle "Remaining", red circle "Consumed", red dashed "Alert Threshold"
+
+Right — Ration Gauge (card)
+
+Card title: "Ration Level"
+Large donut chart, centered, ~200px
+
+Arc fill: amber #EF9F27 at 62%, rest light gray #F1EFE8
+Center: "62%" in 32px bold amber, "18.6 kg" in 14px gray below
+
+
+Stat rows:
+
+Icon + "Threshold: 20% (6 kg)" — amber warning pill "Alert Set"
+Icon + "Container size: 30 kg"
+
+
+Amber button "Mark as Refilled" full width, 40px
+
+
+Row 3 — Two equal columns, 16px gap
+Left — Recent Alert Events (card)
+
+Card title: "Alert Events" + bell icon
+3 alert rows (icon | text | timestamp):
+
+🔴 "Low ration alert triggered — 18%" | "Today, 3:45 PM"
+🟡 "Ration dropped below 30%" | "Today, 1:20 PM"
+✅ Teal "Container refilled — reset to 100%" | "Yesterday, 7:00 AM"
+
+
+"View all alerts →" link in amber, bottom right
+
+Right — Device Info (card)
+
+Card title: "Device & Sensor Info"
+Key-value rows:
+
+Device: ESP32 Node #1
+Sensor: Load Cell (HX711)
+MQTT Topic: feedration/telemetry
+Broker: HiveMQ Cloud
+Local Alert: Buzzer + LED Active
+Offline Mode: Enabled
+
+
+Bottom chip: "Edge Computing: Active" — amber outlined chip
+
+
+Screen 2 — History Page (Desktop, 1280×900px)
+Same nav bar. "History" tab active (amber underline).
+Page Header
+
+Title: "Feed Usage History"
+Subtitle: "View past ration consumption logs and refill events"
+Right: Date range picker "Last 7 Days" + "Export CSV" outlined amber button
+
+Bar Chart (full width card, ~260px tall)
+
+Title: "Daily Consumption — Last 7 Days"
+Bars in amber #EF9F27, current day bar darker #BA7517
+X-axis: Mon–Sun, Y-axis: 0–10 kg
+
+Usage Log Table (full width card)
+
+Columns: Date | Time | Feed Level (%) | Feed Level (kg) | Event Type | MQTT Published
+Alternating row backgrounds: white / #F5F4F0
+Event Type pills: amber "Normal", red "Low Alert", teal "Refilled"
+"Details" link on each row, amber text
+
+
+Screen 3 — Alert Settings Page (Desktop, 1280×900px)
+Nav bar, "Settings" tab active.
+Page Header
+
+Title: "Alert Settings"
+Subtitle: "Configure threshold levels and notification preferences"
+
+Two-column layout:
+Left Card — Threshold Configuration
+
+Title: "Ration Alert Threshold"
+Slider 0%–50%, thumb and filled track in amber #EF9F27, current value 20%
+Below: "Alert triggers when feed drops below 20% (6 kg)"
+Toggle rows (amber ON state):
+
+"Enable Local Buzzer Alert" — ON
+"Enable LED Indicator" — ON
+"Push Dashboard Notification" — ON
+
+
+Amber full-width button: "Save Threshold Settings"
+
+Right Card — Notification Log Preview
+
+Title: "Recent Notifications"
+Alert items with colored left borders:
+
+Red border: "Critical — Ration at 15%" | "Buzzer activated" | "Today 3:45 PM"
+Amber border: "Warning — Ration at 28%" | "LED indicator on" | "Today 1:22 PM"
+Teal border: "Info — Container Refilled" | "System reset to 100%" | "Yesterday 7:00 AM"
+
+
+
+
+Screen 4 — Mobile View (390×844px)
+
+Top bar: hamburger left, "FeedRation" center in amber, bell icon right with red dot
+Large amber donut gauge top center (62%)
+Horizontally scrollable metric cards (show 2 at a time)
+Simplified amber line chart, full width, 160px tall
+2 stacked alert items below
+Bottom tab bar: Home (amber, active), History, Alerts, Settings, Device — amber active state
+
+
+Figma Make Component Notes
+
+Use auto-layout on all cards, rows, and nav elements
+Define Figma components for: metric card, alert row, nav tab, toggle switch, donut gauge, progress bar
+Amber (#EF9F27 / #BA7517) replaces green/blue as the primary interactive color throughout
+Hover states: buttons darken to #854F0B; links underline in amber
+Charts are static visual mockups using shapes and lines
+WCAG AA contrast maintained — amber text only used on white/light backgrounds, never on dark
+All labels in sentence case
